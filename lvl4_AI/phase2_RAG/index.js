@@ -34,8 +34,8 @@ const vectorStore = await QdrantVectorStore.fromExistingCollection(embeddings, {
 
 const upload = async () =>{
     const pdfPath = "./knowledge.pdf"
-    const buffer = fs.readFileSync(pdfPath)
-    const pdfResult = new PDFParse({data: buffer})
+    const buffer = fs.readFileSync(pdfPath) // read the pdf file as buffer in binary format
+    const pdfResult = new PDFParse({data: buffer}) // parse the pdf file and get the text.
     const result = await pdfResult.getText() // gives text with page breaks and other formatting
     const text = result.text // gives text without page breaks and other formatting
     const splitter= new RecursiveCharacterTextSplitter({
