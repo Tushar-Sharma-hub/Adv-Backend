@@ -21,12 +21,14 @@ const llm = new ChatGroq({
     maxRetries: 2
 })
 
+// Create embeddings for the documents
 const embeddings = new GoogleGenerativeAIEmbeddings({
   model: "gemini-embedding-001",
   taskType: TaskType.RETRIEVAL_DOCUMENT,
   title: "Document title",
 });
 
+// Create a Qdrant vector store from an existing collection
 const vectorStore = await QdrantVectorStore.fromExistingCollection(embeddings, {
   url: process.env.QDRANT_URL,
   collectionName: "Grocery-Store",
